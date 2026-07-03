@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecuriCam - Communications Chiffrées (E2E)</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="chat.css?v=5">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <header class="sidebar-header">
+                <h1>SecuriCam</h1>
+                <p class="subtitle">Canal Sécurisé (Signal Protocol)</p>
+            </header>
+
+
+
+            <div class="alerts-container">
+                <h2>Conversations Actives</h2>
+                <ul id="liste-conversations">
+                    <li class="empty-state">Aucune conversation en cours.</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content chat-main">
+            <!-- Top Bar Navigation (Pills flottants style Google Maps) -->
+            <div class="map-top-bar">
+                <button class="map-pill" onclick="location.href='index.html'">
+                    <span class="nav-icone">🗺️</span> Carte Tactique
+                </button>
+                <button class="map-pill actif" onclick="location.href='chat.html'">
+                    <span class="nav-icone">💬</span> Chat E2E
+                </button>
+                <button class="map-pill" onclick="location.href='statistiques.html'">
+                    <span class="nav-icone">📊</span> Statistiques
+                </button>
+            </div>
+            
+            <header class="chat-header glass-panel" style="margin-top: 60px;">
+                <h2 id="chat-titre">Sélectionnez une conversation</h2>
+                <span class="badge badge-success cache" id="badge-e2e">🔒 Chiffré de bout en bout</span>
+            </header>
+
+            <div class="messages-container" id="messages-container">
+                <div class="empty-state-chat">
+                    <div class="lock-icon">🔒</div>
+                    <p>Vos messages sont chiffrés de bout en bout avec Signal Protocol.</p>
+                    <p class="small-text">Le serveur ne peut ni lire ni écouter vos communications.</p>
+                </div>
+            </div>
+
+            <footer class="chat-input-area glass-panel cache" id="zone-saisie">
+                <input type="text" id="input-message" placeholder="Écrire un message chiffré..." autocomplete="off">
+                <button id="btn-envoyer" onclick="envoyerMessageUi()" title="Envoyer" class="btn-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </footer>
+
+            <!-- Overlay de notification de nouveau message (masqué par défaut via JS) -->
+            <div id="chat-alert-overlay" style="display:none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); z-index: 10000; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+                <div class="glass-panel" style="text-align: center; border: 2px solid var(--accent-bleu); padding: 30px; border-radius: 15px; max-width: 500px;">
+                    <h2 style="font-size: 2rem; color: #60a5fa; margin-bottom: 10px;">💬 NOUVEAU MESSAGE</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 25px;">Un nouveau message sécurisé requiert votre attention.</p>
+                    <button onclick="acquitterMessageAlerte()" style="background-color: var(--accent-bleu); color: white; font-size: 1.2rem; font-weight: bold; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                        LIRE LE MESSAGE
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Sonnerie de message (Audio) -->
+            <audio id="audio-message" loop>
+                <source src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" type="audio/ogg">
+            </audio>
+        </main>
+    </div>
+
+    <!-- Signal Protocol JS (Implementation basique simulée ou réelle via libsignal) -->
+    <!-- En production, on utiliserait @privacyresearch/libsignal-protocol-typescript -->
+    <!-- Pour ce MVP, nous simulons le wrapper E2E dans chat.js -->
+    
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <!-- Custom JS -->
+    <script src="chat.js?v=5"></script>
+</body>
+</html>

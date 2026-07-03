@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecuriCam - Bilan & Statistiques</title>
+    <meta name="description" content="Analyse statistique des alertes SecuriCam par période">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="statistiques.css">
+</head>
+<body>
+
+    <!-- En-tête -->
+    <header class="entete-stats">
+        <div class="logo-nav">
+            <a href="index.html" class="btn-retour">← Retour à la carte</a>
+            <div class="logo">
+                <span class="logo-titre">SecuriCam</span>
+                <span class="logo-sous-titre">Bilan & Statistiques</span>
+            </div>
+        </div>
+
+        <!-- Sélecteur de période -->
+        <div class="controles-periode">
+            <label for="filtre-periode" class="label-filtre">Période d'analyse :</label>
+            <select id="filtre-periode" class="selecteur-stats" onchange="chargerStatistiques()">
+                <option value="7">7 derniers jours</option>
+                <option value="30" selected>30 derniers jours</option>
+                <option value="90">3 derniers mois</option>
+                <option value="365">1 an</option>
+                <option value="tout">Tout l'historique</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Cartes de résumé -->
+    <section class="section-resume">
+        <div class="carte-metrique" id="carte-total">
+            <div class="metrique-icone">🚨</div>
+            <div class="metrique-valeur" id="val-total">—</div>
+            <div class="metrique-label">Total des alertes</div>
+        </div>
+        <div class="carte-metrique" id="carte-en-attente">
+            <div class="metrique-icone">⏳</div>
+            <div class="metrique-valeur" id="val-en-attente">—</div>
+            <div class="metrique-label">En attente</div>
+        </div>
+        <div class="carte-metrique" id="carte-traites">
+            <div class="metrique-icone">✅</div>
+            <div class="metrique-valeur" id="val-traites">—</div>
+            <div class="metrique-label">Traités</div>
+        </div>
+        <div class="carte-metrique" id="carte-pic">
+            <div class="metrique-icone">📅</div>
+            <div class="metrique-valeur" id="val-pic">—</div>
+            <div class="metrique-label">Jour le plus actif</div>
+        </div>
+    </section>
+
+    <!-- Grille des graphiques -->
+    <main class="grille-graphiques">
+
+        <!-- Graphique 1 : Alertes par jour -->
+        <div class="carte-graphique grande">
+            <div class="graphique-entete">
+                <h2 class="graphique-titre">📈 Alertes par jour</h2>
+                <span class="graphique-sous-titre">Évolution temporelle du nombre d'incidents</span>
+            </div>
+            <div class="graphique-conteneur">
+                <canvas id="graphique-par-jour"></canvas>
+            </div>
+        </div>
+
+        <!-- Graphique 2 : Répartition par type -->
+        <div class="carte-graphique">
+            <div class="graphique-entete">
+                <h2 class="graphique-titre">🗂️ Répartition par type</h2>
+                <span class="graphique-sous-titre">Nature des incidents signalés</span>
+            </div>
+            <div class="graphique-conteneur">
+                <canvas id="graphique-par-type"></canvas>
+            </div>
+        </div>
+
+        <!-- Graphique 3 : Répartition par statut -->
+        <div class="carte-graphique">
+            <div class="graphique-entete">
+                <h2 class="graphique-titre">📋 Répartition par statut</h2>
+                <span class="graphique-sous-titre">État de traitement des incidents</span>
+            </div>
+            <div class="graphique-conteneur">
+                <canvas id="graphique-par-statut"></canvas>
+            </div>
+        </div>
+
+        <!-- Graphique 4 : Alertes par heure -->
+        <div class="carte-graphique grande">
+            <div class="graphique-entete">
+                <h2 class="graphique-titre">🕐 Heures de pointe</h2>
+                <span class="graphique-sous-titre">Fréquence des alertes par tranche horaire</span>
+            </div>
+            <div class="graphique-conteneur">
+                <canvas id="graphique-par-heure"></canvas>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="pied-stats">
+        <span id="texte-derniere-maj">Données non chargées</span>
+        <span>SecuriCam © 2026 — Centre de Commandement Tactique</span>
+    </footer>
+
+    <script src="statistiques.js"></script>
+</body>
+</html>

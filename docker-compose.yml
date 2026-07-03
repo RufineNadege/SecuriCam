@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgis/postgis:15-3.3-alpine
+    container_name: securicam_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: securicam
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  ia_microservice:
+    build:
+      context: ./ia_microservice
+    container_name: securicam_ia
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    volumes:
+      - ./ia_microservice:/app
+
+  backend:
+    build:
+      context: ./backend
+    container_name: securicam_backend
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - DB_NAME=securicam
+      - IA_MICROSERVICE_URL=http://ia_microservice:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+      - ia_microservice
+    restart: unless-stopped
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/nodemon.json:/app/nodemon.json
+
+  dashboard:
+    build:
+      context: ./dashboard
+    container_name: securicam_dashboard
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

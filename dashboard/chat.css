@@ -1,0 +1,215 @@
+/* Styles spécifiques au module de Chat Sécurisé E2E */
+
+.chat-main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--texte-principal);
+}
+
+.badge-success {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.messages-container {
+    flex-grow: 1;
+    background: var(--fond-sombre);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.empty-state-chat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--texte-secondaire);
+    text-align: center;
+}
+
+.empty-state-chat .lock-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.small-text {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+.message-bulle {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+}
+
+.message-texte {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.message-police {
+    align-self: flex-end;
+    background: #005c4b; /* Vert sombre WhatsApp (Moi) */
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-citoyen {
+    align-self: flex-start;
+    background: #202c33; /* Gris sombre WhatsApp (Autre) */
+    color: white;
+    border-bottom-left-radius: 4px;
+}
+
+.message-meta {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    margin-top: 0;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Séparateur de Date type WhatsApp */
+.date-separator {
+    text-align: center;
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.date-separator span {
+    background: #111b21; /* Gris foncé type WhatsApp Web */
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    font-weight: 500;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+}
+
+.chat-input-area input {
+    flex-grow: 1;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: var(--texte-principal);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.chat-input-area input:focus {
+    outline: none;
+    border-color: var(--accent-bleu);
+}
+
+.chat-input-area button.btn-icon {
+    background: var(--accent-bleu);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    padding: 0;
+}
+
+.chat-input-area button.btn-icon:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+/* Liste des conversations */
+#liste-conversations {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.conversation-item {
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.conversation-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+}
+
+.conversation-item.actif {
+    background: rgba(59, 130, 246, 0.15);
+    border-left: 4px solid var(--accent-bleu);
+}
+
+.conversation-nom {
+    font-weight: 600;
+    color: var(--texte-principal);
+    display: block;
+    margin-bottom: 3px;
+}
+
+.conversation-apercu {
+    font-size: 0.8rem;
+    color: var(--texte-secondaire);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

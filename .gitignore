@@ -1,0 +1,81 @@
+# ==================================
+# IGNORER POUR TOUT LE PROJET (Monorepo)
+# ==================================
+
+# Environnement et Secrets
+.env
+.env.*
+!.env.example
+secrets.json
+*.pem
+*.key
+
+# IDE et OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+node_modules/
+
+# ==================================
+# BACKEND (Node.js / Express)
+# ==================================
+/backend/node_modules/
+/backend/dist/
+/backend/build/
+/backend/coverage/
+/backend/npm-debug.log
+/backend/yarn-error.log
+
+# ==================================
+# MICROSERVICE IA (Python / FastAPI)
+# ==================================
+/ia_microservice/__pycache__/
+/ia_microservice/*.py[cod]
+/ia_microservice/*$py.class
+/ia_microservice/venv/
+/ia_microservice/env/
+/ia_microservice/.pytest_cache/
+# Ignorer les poids des modèles d'IA lourds (YOLO, HuggingFace, etc.)
+/ia_microservice/*.pt
+/ia_microservice/*.onnx
+/ia_microservice/*.h5
+/ia_microservice/*.bin
+
+# ==================================
+# APPLICATION MOBILE (Flutter / Dart)
+# ==================================
+/mobile/.dart_tool/
+/mobile/.flutter-plugins
+/mobile/.flutter-plugins-dependencies
+/mobile/.pub-cache/
+/mobile/.pub/
+/mobile/build/
+/mobile/app.so
+/mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+
+# Keystores Android (Ne jamais envoyer ses clés de signature)
+*.jks
+*.keystore
+/mobile/android/key.properties
+
+# Dossiers générés Xcode (iOS)
+/mobile/ios/Flutter/App.framework
+/mobile/ios/Flutter/Flutter.framework
+/mobile/ios/Flutter/Flutter.podspec
+/mobile/ios/Flutter/Generated.xcconfig
+/mobile/ios/Flutter/app.flx
+/mobile/ios/Flutter/app.zip
+/mobile/ios/Flutter/flutter_assets/
+/mobile/ios/Pods/
+/mobile/ios/.symlinks/
+/mobile/ios/ServiceDefinitions.json
+
+# ==================================
+# DASHBOARD WEB (HTML / JS / CSS)
+# ==================================
+# S'il y a des builds d'assets ou des dépendances spécifiques un jour
+/dashboard/node_modules/
+/dashboard/dist/

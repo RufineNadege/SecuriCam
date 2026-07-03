@@ -1,0 +1,771 @@
+:root {
+    --bg-fonce: #0f172a;
+    --panneau-fond: rgba(30, 41, 59, 0.85);
+    --panneau-bord: rgba(255, 255, 255, 0.1);
+    --texte-primaire: #f8fafc;
+    --texte-secondaire: #94a3b8;
+    --accent-bleu: #3b82f6;
+    --danger-rouge: #ef4444;
+    --danger-fond: rgba(239, 68, 68, 0.2);
+    --vert-succes: #10b981;
+    --orange-avert: #f59e0b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-fonce);
+    color: var(--texte-primaire);
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* =============================================
+   ZONE PRINCIPALE (CARTE)
+============================================= */
+.main-content {
+    flex: 1;
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* Overlay d'alerte globale */
+#global-alert-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(185, 28, 28, 0.95);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+#global-alert-overlay.hidden {
+    display: none;
+}
+
+/* =============================================
+   SIDEBAR
+============================================= */
+.sidebar {
+    width: 320px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--panneau-fond);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-right: 1px solid var(--panneau-bord);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--panneau-bord);
+    flex-shrink: 0;
+}
+
+.sidebar-header h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #60a5fa, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--texte-secondaire);
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.status-indicator {
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--texte-secondaire);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--texte-secondaire);
+    flex-shrink: 0;
+}
+.dot.active {
+    background-color: var(--vert-succes);
+    box-shadow: 0 0 8px var(--vert-succes);
+}
+
+/* =============================================
+   NAVIGATION
+============================================= */
+.nav-lien {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--texte-secondaire);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.nav-lien:hover {
+    background: rgba(255,255,255,0.07);
+    color: var(--texte-primaire);
+}
+
+.nav-lien.actif {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--accent-bleu);
+    border-right: 3px solid var(--accent-bleu);
+}
+
+#nav-zones-risque.actif {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger-rouge);
+    border-right: 3px solid var(--danger-rouge);
+}
+
+.nav-icone { font-size: 1rem; }
+
+/* =========================================
+   TOP BAR (Boutons Flottants sur la carte)
+   ========================================= */
+.map-top-bar {
+    position: absolute;
+    top: 20px;
+    left: 80px; /* Espace pour les contrôles de zoom Leaflet */
+    z-index: 9999; /* Forcer au-dessus de tout (Leaflet controls ont z-index: 1000) */
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    pointer-events: none; /* Permet le clic à travers l'espace vide */
+}
+
+.map-pill {
+    pointer-events: auto; /* Rend le bouton cliquable */
+    background: white;
+    color: #1e293b;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 24px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.map-pill:hover {
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.map-pill.actif {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+#nav-zones-risque.actif {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* Bouton de correction manuel de position (circulaire) */
+#btn-correction {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    color: #1e293b;
+    border: 2px solid rgba(0,0,0,0.1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    margin-top: 10px;
+    margin-right: 10px;
+}
+
+#btn-correction:hover {
+    background: #f8fafc;
+    transform: scale(1.05);
+}
+
+#btn-correction.actif {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* Panneau principal multi-routes */
+.panneau-routes {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+    min-width: 240px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    animation: glisserEntree 0.3s ease-out;
+}
+
+.panneau-routes-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1e293b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Chaque ligne d'itinéraire */
+.itin-route-ligne {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.itin-route-ligne:last-child { border-bottom: none; }
+
+.itin-route-ligne:hover { background: #f8fafc; }
+
+.itin-route-ligne.active {
+    background: #eff6ff;
+    border-left: 3px solid #3b82f6;
+}
+
+.itin-icone { font-size: 1.2rem; flex-shrink: 0; }
+
+.itin-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    flex: 1;
+}
+
+.itin-label {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.itin-duree {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+}
+
+.itin-distance {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.itin-actif-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #3b82f6;
+    background: #dbeafe;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* =============================================
+   PANNEAU PARAMÈTRES
+============================================= */
+.panneau-parametres {
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.8);
+    border-bottom: 1px solid var(--panneau-bord);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.panneau-parametres.cache {
+    display: none;
+}
+
+.panneau-parametres h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-bleu);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.param-desc {
+    font-size: 0.78rem;
+    color: var(--texte-secondaire);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.selecteur-periode {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--panneau-bord);
+    border-radius: 8px;
+    color: var(--texte-primaire);
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    appearance: none;
+}
+
+.selecteur-periode option { background: #1e293b; }
+
+.param-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-param {
+    flex: 1;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.btn-param:hover { opacity: 0.85; }
+
+.btn-afficher {
+    background: var(--accent-bleu);
+    color: white;
+}
+
+.btn-effacer {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--danger-rouge);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* =============================================
+   LISTE ALERTES
+============================================= */
+.alerts-container {
+    padding: 1rem;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.alerts-container::-webkit-scrollbar { width: 4px; }
+.alerts-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+.alerts-container h2 {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--texte-secondaire);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge {
+    background-color: var(--danger-rouge);
+    color: white;
+    padding: 0.15rem 0.55rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+#alerts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.empty-state {
+    color: var(--texte-secondaire);
+    text-align: center;
+    padding: 2rem 0;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.alert-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--danger-rouge);
+    padding: 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    animation: glisserDedans 0.35s ease;
+}
+
+@keyframes clignote {
+    0% { opacity: 1; color: #ff0000; }
+    50% { opacity: 0.5; color: #ffffff; }
+    100% { opacity: 1; color: #ff0000; }
+}
+
+.alert-card:hover {
+    background: rgba(239, 68, 68, 0.07);
+    transform: translateX(3px);
+}
+
+@keyframes glisserDedans {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.alert-type {
+    font-weight: 700;
+    color: var(--danger-rouge);
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+}
+
+.alert-time {
+    color: var(--texte-secondaire);
+    font-size: 0.68rem;
+}
+
+.alert-desc {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: #cbd5e1;
+}
+
+/* =============================================
+   CARTE
+============================================= */
+.main-content {
+    flex: 1;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* =============================================
+   MARQUEURS LEAFLET (sans conflit transform)
+============================================= */
+.pulsing-icon, .my-location-icon {
+    background: transparent !important;
+    border: none !important;
+}
+
+.marqueur-interieur-rouge {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--danger-rouge);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    animation: pulsation-rouge 1.5s infinite;
+}
+
+.marqueur-interieur-bleu {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--accent-bleu);
+    border: 2px solid white;
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    animation: pulsation-bleue 2s infinite;
+}
+
+@keyframes pulsation-rouge {
+    0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70%  { transform: scale(1);    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes pulsation-bleue {
+    0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+    70%  { transform: scale(1.1);  box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+/* =============================================
+   POPUP LEAFLET
+============================================= */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: #1e293b;
+    color: var(--texte-primaire);
+    border: 1px solid var(--panneau-bord);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.leaflet-popup-content { margin: 0 !important; padding: 0 !important; }
+
+.popup-incident {
+    padding: 1rem;
+    min-width: 200px;
+}
+
+.popup-titre {
+    color: var(--danger-rouge);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.popup-desc {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+}
+
+.popup-coords {
+    font-size: 0.75rem;
+    color: var(--texte-secondaire);
+    margin-bottom: 0.75rem;
+}
+
+.btn-itineraire {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background: var(--accent-bleu);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-itineraire:hover { opacity: 0.85; }
+
+/* =============================================
+   BOUTON CORRECTION POSITION MANUELLE
+============================================= */
+.controle-correction {
+    margin-top: 0.5rem;
+}
+
+#btn-correction {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    white-space: nowrap;
+}
+
+#btn-correction:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.5);
+    color: #60a5fa;
+}
+
+#btn-correction.actif {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+    animation: clignoter 1s ease infinite;
+}
+
+@keyframes clignoter {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.6; }
+}
+
+/* Curseur viseur pendant la correction */
+.leaflet-container.crosshair { cursor: crosshair !important; }
+
+/* =============================================
+   PANNEAU RÉSUMÉ ITINÉRAIRE - Style Google Maps
+============================================= */
+.panneau-itineraire {
+    pointer-events: auto;
+}
+
+.itin-resume {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: white;
+    border-radius: 10px;
+    padding: 0.75rem 1.1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    min-width: 160px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    animation: glisserEntree 0.3s ease-out;
+}
+
+@keyframes glisserEntree {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.itin-icone {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.itin-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.itin-duree {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.itin-distance {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 400;
+}
+
+.itin-fermer {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 0.2rem;
+    line-height: 1;
+    transition: color 0.2s;
+    flex-shrink: 0;
+}
+
+.itin-fermer:hover { color: #ef4444; }
+
+
+/* =============================================
+   OVERLAY ALERTE FLASH
+============================================= */
+#global-alert-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    background: rgba(0,0,0,0.45);
+    animation: fondAssombri 0.3s ease;
+}
+
+#global-alert-overlay.hidden { display: none; }
+
+.glass-panel-danger {
+    background: var(--danger-fond);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--danger-rouge);
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+    border-radius: 16px;
+    padding: 2.5rem 3.5rem;
+    text-align: center;
+    animation: zoomEntree 0.3s ease-out;
+}
+
+.glass-panel-danger h2 {
+    color: var(--danger-rouge);
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.glass-panel-danger p {
+    font-size: 1.1rem;
+    color: white;
+}
+
+@keyframes zoomEntree {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fondAssombri {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}

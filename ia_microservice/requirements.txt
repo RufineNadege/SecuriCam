@@ -1,0 +1,13 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.2
+# Dépendances IA (CamemBERT & YOLOv8)
+torch==2.1.0
+transformers==4.35.2
+sentencepiece  # Requis par le tokenizer xlm-roberta
+ultralytics==8.0.228  # Pour YOLOv8
+python-multipart==0.0.6  # Pour traiter les uploads d'images dans FastAPI
+opencv-python-headless==4.8.1.78  # Pour le traitement d'images sans interface graphique
+# ultralytics==8.0.216 # Pour YOLO v8
+# scikit-learn==1.3.2 # Pour Random Forest
+# pandas==2.1.3

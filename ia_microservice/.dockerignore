@@ -1,0 +1,9 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+*.log
+yolov8n.pt
+runs/

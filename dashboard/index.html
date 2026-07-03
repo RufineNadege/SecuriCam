@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecuriCam - Centre de Commandement Tactique</title>
+    <meta name="description" content="Tableau de bord de surveillance pour les urgences policières">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    
+    <!-- Leaflet Routing Machine CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css"/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar : Flux d'alertes -->
+        <aside class="sidebar glass-panel">
+            <header class="sidebar-header">
+                <h1>SecuriCam</h1>
+                <p class="subtitle">Centre de Commandement</p>
+                <div class="status-indicator">
+                    <span class="dot" id="dot-connexion"></span>
+                    <span id="texte-connexion">Connexion...</span>
+                </div>
+            </header>
+
+
+
+            <!-- Panneau Paramètres (caché par défaut) -->
+            <div id="panneau-parametres" class="panneau-parametres cache">
+                <h3>Affichage Historique</h3>
+                <p class="param-desc">Afficher toutes les alertes de la période sélectionnée sur la carte :</p>
+                <select id="selecteur-periode" class="selecteur-periode">
+                    <option value="">-- Sélectionner une période --</option>
+                    <option value="24h">Dernières 24h</option>
+                    <option value="semaine">7 derniers jours</option>
+                    <option value="mois">30 derniers jours</option>
+                    <option value="tout">Tout l'historique</option>
+                </select>
+                <div class="param-actions">
+                    <button id="btn-afficher-historique" class="btn-param btn-afficher" onclick="afficherHistoriquePeriode()">
+                        📍 Afficher sur la carte
+                    </button>
+                    <button id="btn-effacer-historique" class="btn-param btn-effacer" onclick="effacerMarqueursHistorique()">
+                        🗑️ Effacer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Liste des alertes -->
+            <div class="alerts-container">
+                <h2>Flux d'Urgences <span id="alerts-count" class="badge">0</span></h2>
+                <ul id="alerts-list">
+                    <li class="empty-state">Aucune alerte pour le moment.</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Zone principale : Carte -->
+        <main class="main-content">
+            <div id="map"></div>
+            
+            <!-- Top Bar Navigation (Pills flottants style Google Maps) -->
+            <div class="map-top-bar">
+                <button class="map-pill actif" onclick="location.href='index.html'">
+                    <span class="nav-icone">🗺️</span> Carte Tactique
+                </button>
+                <button class="map-pill" id="nav-zones-risque" onclick="basculerZonesRisque()">
+                    <span class="nav-icone">🔴</span> Zones à Risque
+                </button>
+                <button class="map-pill" onclick="location.href='chat.html'">
+                    <span class="nav-icone">💬</span> Chat E2E
+                </button>
+                <button class="map-pill" onclick="location.href='statistiques.html'">
+                    <span class="nav-icone">📊</span> Statistiques
+                </button>
+                <button class="map-pill" onclick="basculerPanneau('panneau-parametres')">
+                    <span class="nav-icone">⚙️</span> Paramètres
+                </button>
+            </div>
+            
+            <!-- Overlay d'Alerte Globale (caché par défaut) -->
+            <div id="global-alert-overlay" class="hidden">
+                <div class="alert-content glass-panel-danger" style="text-align: center;">
+                    <h2 style="font-size: 2rem; margin-bottom: 10px; animation: clignote 1s infinite;">⚠️ ALERTE SOS DÉTECTÉE</h2>
+                    <p id="global-alert-message" style="font-size: 1.2rem; margin-bottom: 25px;">Une urgence nécessite votre attention immédiate !</p>
+                    <button onclick="acquitterAlerteGlobale()" style="background-color: white; color: #dc2626; font-size: 1.2rem; font-weight: bold; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                        🛑 ACQUITTER L'ALERTE
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Sirène d'alarme (Audio) -->
+            <audio id="audio-sirene" loop>
+                <source src="https://actions.google.com/sounds/v1/alarms/spaceship_alarm.ogg" type="audio/ogg">
+            </audio>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <!-- Leaflet Heatmap -->
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <!-- Leaflet Routing Machine JS (OSRM) -->
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js?v=7"></script>
+</body>
+</html>
